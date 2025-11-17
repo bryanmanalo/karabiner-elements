@@ -1,0 +1,129 @@
+{
+  "description": "Maccy shortcuts. Home=Maccy, End=paste, Cmd+Home=pin, Cmd+End=delete, Esc closes Maccy",
+  "manipulators": [
+    {
+      "from": {
+        "key_code": "home"
+      },
+      "to": [
+        {
+          "set_variable": {
+            "name": "maccy_mode",
+            "value": 1
+          }
+        },
+        {
+          "key_code": "c",
+          "modifiers": [
+            "command",
+            "shift"
+          ]
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "name": "maccy_mode",
+          "type": "variable_if",
+          "value": 1
+        }
+      ],
+      "from": {
+        "key_code": "end"
+      },
+      "to": [
+        {
+          "key_code": "return_or_enter",
+          "modifiers": [
+            "option"
+          ]
+        },
+        {
+          "set_variable": {
+            "name": "maccy_mode",
+            "value": 0
+          }
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "name": "maccy_mode",
+          "type": "variable_if",
+          "value": 1
+        }
+      ],
+      "from": {
+        "key_code": "home",
+        "modifiers": {
+          "mandatory": [
+            "command"
+          ]
+        }
+      },
+      "to": [
+        {
+          "key_code": "p",
+          "modifiers": [
+            "option"
+          ]
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "name": "maccy_mode",
+          "type": "variable_if",
+          "value": 1
+        }
+      ],
+      "from": {
+        "key_code": "end",
+        "modifiers": {
+          "mandatory": [
+            "command"
+          ]
+        }
+      },
+      "to": [
+        {
+          "key_code": "delete_or_backspace",
+          "modifiers": [
+            "option"
+          ]
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "name": "maccy_mode",
+          "type": "variable_if",
+          "value": 1
+        }
+      ],
+      "from": {
+        "key_code": "escape"
+      },
+      "to": [
+        {
+          "key_code": "escape"
+        },
+        {
+          "set_variable": {
+            "name": "maccy_mode",
+            "value": 0
+          }
+        }
+      ],
+      "type": "basic"
+    }
+  ]
+}
