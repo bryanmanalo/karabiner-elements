@@ -1,0 +1,32 @@
+{
+  "description": "VSCode: Cmd+Home = go back (Cmd+Minus)",
+  "manipulators": [
+    {
+      "conditions": [
+        {
+          "bundle_identifiers": [
+            "^com\\.microsoft\\.VSCode$"
+          ],
+          "type": "frontmost_application_if"
+        }
+      ],
+      "from": {
+        "key_code": "home",
+        "modifiers": {
+          "mandatory": [
+            "command"
+          ]
+        }
+      },
+      "to": [
+        {
+          "key_code": "hyphen",
+          "modifiers": [
+            "left_control"
+          ]
+        }
+      ],
+      "type": "basic"
+    }
+  ]
+}
