@@ -1,5 +1,5 @@
 {
-  "description": "Maccy shortcuts. Home=Maccy, End=paste, Cmd+Home=pin, Cmd+End=delete, Esc closes Maccy, End disabled outside Maccy",
+  "description": "Maccy shortcuts. Home=Maccy, End=paste, Enter=paste, Cmd+Home=pin, Cmd+End=delete, Esc closes Maccy, End disabled outside Maccy",
   "manipulators": [
     {
       "from": {
@@ -32,6 +32,33 @@
       ],
       "from": {
         "key_code": "end"
+      },
+      "to": [
+        {
+          "key_code": "return_or_enter",
+          "modifiers": [
+            "option"
+          ]
+        },
+        {
+          "set_variable": {
+            "name": "maccy_mode",
+            "value": 0
+          }
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "name": "maccy_mode",
+          "type": "variable_if",
+          "value": 1
+        }
+      ],
+      "from": {
+        "key_code": "return_or_enter"
       },
       "to": [
         {
