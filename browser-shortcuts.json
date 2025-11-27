@@ -1,0 +1,57 @@
+{
+  "description": "Disable Cmd+Left/Right browser navigation",
+  "manipulators": [
+    {
+      "conditions": [
+        {
+          "bundle_identifiers": [
+            "^com\\.apple\\.Safari$",
+            "^com\\.google\\.Chrome$",
+            "^org\\.mozilla\\.firefox$"
+          ],
+          "type": "frontmost_application_if"
+        }
+      ],
+      "from": {
+        "key_code": "left_arrow",
+        "modifiers": {
+          "mandatory": [
+            "command"
+          ]
+        }
+      },
+      "to": [
+        {
+          "key_code": "left_arrow"
+        }
+      ],
+      "type": "basic"
+    },
+    {
+      "conditions": [
+        {
+          "bundle_identifiers": [
+            "^com\\.apple\\.Safari$",
+            "^com\\.google\\.Chrome$",
+            "^org\\.mozilla\\.firefox$"
+          ],
+          "type": "frontmost_application_if"
+        }
+      ],
+      "from": {
+        "key_code": "right_arrow",
+        "modifiers": {
+          "mandatory": [
+            "command"
+          ]
+        }
+      },
+      "to": [
+        {
+          "key_code": "right_arrow"
+        }
+      ],
+      "type": "basic"
+    }
+  ]
+}
